@@ -1,0 +1,32 @@
+.fx-layer { position: fixed; inset: 0; z-index: 35; overflow: hidden; pointer-events: none; }
+.fx-column { position: relative; height: 100%; max-width: 430px; margin: 0 auto; }
+.fx-petal { position: absolute; top: 0; width: 10px; height: 15px; border-radius: 80% 0 80% 0; }
+.fx-spark { position: fixed; width: 8px; height: 8px; border-radius: 50%; }
+.fx-garland { position: absolute; top: -6px; display: flex; flex-direction: column; align-items: center;
+  transform-origin: top center; animation: fx-swing 3.5s ease-in-out infinite alternate; }
+.fx-flower { width: 17px; height: 17px; margin-bottom: -2px; border-radius: 50%;
+  background: radial-gradient(circle, #B8601A 15%, #F2B33D 40%, #E8892B 70%, #F7C548); }
+.fx-flower:nth-child(even) { background: radial-gradient(circle, #C9972E 15%, #FFF8E7 45%, #F3E2AE); }
+.fx-bell { width: 13px; height: 16px; margin-top: 3px; border-radius: 50% 50% 15% 15%;
+  background: linear-gradient(90deg, #8A6420, #F2D27A, #8A6420); }
+.fx-lantern { position: absolute; bottom: -50px; width: 22px; height: 30px; opacity: 0;
+  border-radius: 45% 45% 30% 30%; background: linear-gradient(#FFE9A8, #F2A23D);
+  box-shadow: 0 0 22px 8px rgba(242, 179, 61, 0.55); animation: fx-rise 13s linear infinite; }
+@keyframes fx-swing { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes fx-rise { 10% { opacity: 0.85; } 90% { opacity: 0.5; }
+  100% { opacity: 0; translate: 30px -110vh; } }
+
+/* Living artwork (these properties do not clash with framer-motion) */
+img[src*="hero-arch"] { animation: fx-zoom 9s ease-in-out infinite alternate; }
+img[src*="kalash"] { animation: fx-float 2.4s ease-in-out infinite alternate; }
+img[src*="lotus-divider"] { animation: fx-breathe 2.8s ease-in-out infinite alternate; }
+img[src*="floral-top"], img[src*="floral-bottom"] { transform-origin: center; animation: fx-sway 4s ease-in-out infinite alternate; }
+@keyframes fx-zoom { to { scale: 1.08; } }
+@keyframes fx-float { to { translate: 0 -12px; scale: 1.08; filter: drop-shadow(0 0 16px #F2B33D); } }
+@keyframes fx-breathe { to { scale: 1.12; filter: brightness(1.15); } }
+@keyframes fx-sway { from { rotate: -1.5deg; scale: 1.03; } to { rotate: 1.5deg; scale: 1.08; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-petal, .fx-lantern, .fx-spark { display: none; }
+  .fx-garland, img { animation: none !important; }
+}
