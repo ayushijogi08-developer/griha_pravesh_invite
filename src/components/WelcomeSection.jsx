@@ -56,7 +56,7 @@ export default function WelcomeSection({ isRevealed, lang }) {
           transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
         >
           <SafeImage
-            src={images.heroArch}
+            src={window.innerWidth >= 768 ? images.heroArch.replace('.webp', '-wide.webp') : images.heroArch}
             alt="Floral arch background"
             loading="eager"
             className="h-full w-full object-cover object-bottom"

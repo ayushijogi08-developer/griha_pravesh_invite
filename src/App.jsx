@@ -116,7 +116,7 @@ export default function App() {
 
         {/* Centered mobile-first invitation column (max 430px) */}
         <motion.main
-          className="relative mx-auto min-h-screen w-full max-w-invite overflow-x-hidden bg-ivory shadow-2xl"
+          className="relative mx-auto min-h-screen w-full max-w-invite md:max-w-none overflow-x-hidden bg-ivory shadow-2xl"
           initial={{ scale: 1 }}
           animate={isOpening || hasOpened ? { scale: 1 } : { scale: 1 }}
           transition={{ duration: 1.6, ease: 'easeInOut' }}

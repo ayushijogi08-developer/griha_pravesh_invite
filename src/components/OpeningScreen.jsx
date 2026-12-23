@@ -43,7 +43,7 @@ export default function OpeningScreen({ onStartOpen, onOpenComplete, tapLabel })
 
   return (
     <motion.div
-      className="fixed inset-0 z-40 mx-auto flex h-[100dvh] w-full max-w-invite items-stretch justify-center overflow-hidden bg-emerald"
+      className="fixed inset-0 z-40 flex h-[100dvh] w-full items-stretch justify-center overflow-hidden bg-emerald"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.45, ease: 'easeOut' } }}
     >
@@ -106,7 +106,7 @@ export default function OpeningScreen({ onStartOpen, onOpenComplete, tapLabel })
           transition={{ duration: 1.6, ease: 'easeInOut' }}
         >
           <SafeImage
-            src={images.doorLeft}
+            src={window.innerWidth >= 768 ? images.doorLeft.replace('.webp', '-wide.webp') : images.doorLeft}
             alt="Left carved temple door"
             loading="eager"
             className="block h-full w-full object-cover object-right"
@@ -131,7 +131,7 @@ export default function OpeningScreen({ onStartOpen, onOpenComplete, tapLabel })
           }}
         >
           <SafeImage
-            src={images.doorRight}
+            src={window.innerWidth >= 768 ? images.doorRight.replace('.webp', '-wide.webp') : images.doorRight}
             alt="Right carved temple door"
             loading="eager"
             className="block h-full w-full object-cover object-left"
@@ -164,7 +164,7 @@ export default function OpeningScreen({ onStartOpen, onOpenComplete, tapLabel })
               src={images.toran}
               alt="Marigold and mango leaf toran"
               loading="eager"
-              className="mx-auto w-full max-w-invite object-contain drop-shadow-md"
+              className="mx-auto w-full max-w-invite md:max-w-xl object-contain drop-shadow-md"
             />
           </motion.div>
         </motion.div>
@@ -176,76 +176,77 @@ export default function OpeningScreen({ onStartOpen, onOpenComplete, tapLabel })
               key="seal"
               className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
             >
-            <motion.button
-              type="button"
-              onClick={handleEnter}
-              aria-label={tapLabel || 'Tap to Enter'}
-              className="pointer-events-auto relative flex h-44 w-44 cursor-pointer flex-col items-center justify-center focus:outline-none"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{
-                opacity: 0,
-                scale: 0.72,
-                transition: { duration: 0.4, ease: 'easeOut' },
-              }}
-            >
-              {/* Expanding Gold Ring 1 */}
-              <motion.span
-                aria-hidden="true"
-                className="pointer-events-none absolute h-40 w-40 rounded-full border-2 border-gold will-change-transform"
-                animate={{ scale: [1, 1.55], opacity: [0.75, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
-              />
-              {/* Expanding Gold Ring 2 */}
-              <motion.span
-                aria-hidden="true"
-                className="pointer-events-none absolute h-40 w-40 rounded-full border-2 border-marigold will-change-transform"
-                animate={{ scale: [1, 1.55], opacity: [0.7, 0] }}
-                transition={{
-                  duration: 2.2,
-                  delay: 1.1,
-                  repeat: Infinity,
-                  ease: 'easeOut',
+              <motion.button
+                type="button"
+                onClick={handleEnter}
+                aria-label={tapLabel || 'Tap to Enter'}
+                className="pointer-events-auto relative flex h-44 w-44 cursor-pointer flex-col items-center justify-center focus:outline-none"
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.72,
+                  transition: { duration: 0.4, ease: 'easeOut' },
                 }}
-              />
-
-              {/* Twinkling Sparkles */}
-              {SPARKLES.map((s) => (
+              >
+                {/* Expanding Gold Ring 1 */}
                 <motion.span
-                  key={s.id}
                   aria-hidden="true"
-                  className="pointer-events-none absolute h-2 w-2 rotate-45 bg-butter will-change-transform"
-                  style={{ x: s.x, y: s.y, rotate: 45 }}
-                  animate={{ scale: [0.4, 1.25, 0.4], opacity: [0.25, 1, 0.25] }}
+                  className="pointer-events-none absolute h-40 w-40 rounded-full border-2 border-gold will-change-transform"
+                  animate={{ scale: [1, 1.55], opacity: [0.75, 0] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+                />
+                {/* Expanding Gold Ring 2 */}
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-40 w-40 rounded-full border-2 border-marigold will-change-transform"
+                  animate={{ scale: [1, 1.55], opacity: [0.7, 0] }}
                   transition={{
-                    duration: 1.8,
-                    delay: s.delay,
+                    duration: 2.2,
+                    delay: 1.1,
+                    repeat: Infinity,
+                    ease: 'easeOut',
+                  }}
+                />
+
+                {/* Twinkling Sparkles */}
+                {SPARKLES.map((s) => (
+                  <motion.span
+                    key={s.id}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-2 w-2 rotate-45 bg-butter will-change-transform"
+                    style={{ x: s.x, y: s.y, rotate: 45 }}
+                    animate={{ scale: [0.4, 1.25, 0.4], opacity: [0.25, 1, 0.25] }}
+                    transition={{
+                      duration: 1.8,
+                      delay: s.delay,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                  />
+                ))}
+
+                <motion.div
+                  className="seal-face relative flex h-40 w-40 items-center justify-center rounded-full"
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{
+                    duration: 2,
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                />
-              ))}
-
-              <motion.div
-                className="relative flex h-40 w-40 flex-col items-center justify-center rounded-full border-2 border-gold bg-ivory/95 p-3 shadow-lg backdrop-blur-sm will-change-transform"
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-                <SafeImage
-                  src={images.ganesha}
-                  alt="Lord Ganesha"
-                  loading="eager"
-                  className="h-24 w-24 object-contain brightness-90 contrast-125 saturate-150"
-                />
-                <span className="mt-1.5 font-serif text-xs font-bold uppercase tracking-[0.18em] text-ink">
-                  {tapLabel || 'Tap to Enter'}
+                >
+                <span aria-hidden="true" className="seal-rays" />
+                <span className="seal-core">
+                  <SafeImage
+                    src={images.ganesha}
+                    alt="Lord Ganesha"
+                    loading="eager"
+                    className="h-24 w-24 object-contain"
+                  />
                 </span>
-              </motion.div>
-            </motion.button>
+                <span className="seal-label">{tapLabel || 'Tap to Enter'}</span>
+                </motion.div>
+              </motion.button>
             </div>
           )}
         </AnimatePresence>
