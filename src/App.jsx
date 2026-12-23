@@ -1,12 +1,10 @@
 import Effects, { Reveal } from './components/Effects';
-import GoldDust from './components/GoldDust';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { inviteData } from './data/invite';
 import OpeningScreen from './components/OpeningScreen';
 import AudioToggle from './components/AudioToggle';
 import LanguageToggle from './components/LanguageToggle';
-import FallingPetals from './components/FallingPetals';
 import LotusDivider from './components/LotusDivider';
 import WelcomeSection from './components/WelcomeSection';
 import SaveTheDateSection from './components/SaveTheDateSection';
@@ -90,8 +88,6 @@ export default function App() {
         />
 
         {/* Slow falling petals across the page (transform & opacity only) */}
-        {hasOpened && <FallingPetals />}
-        {hasOpened && <GoldDust />}
         {hasOpened && <Effects />}
 
         {/* Opening Door Screen */}

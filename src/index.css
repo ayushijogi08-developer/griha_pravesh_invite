@@ -120,10 +120,6 @@
   }
 }
 
-.double-gold-frame { animation: frame-glow 4s ease-in-out infinite; }
-@keyframes frame-glow {
-  50% { border-color: #F2B33D; filter: drop-shadow(0 0 6px rgba(242,179,61,0.45)); }
-}
 button.bg-emerald { position: relative; overflow: hidden; }
 button.bg-emerald::after {
   content: ''; position: absolute; inset: 0; transform: translateX(-120%);
